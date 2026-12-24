@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-50: #eff7ff;
+  --color-brand-100: #dbeeff;
+  --color-brand-200: #bfe0ff;
+  --color-brand-300: #90cbff;
+  --color-brand-400: #59aeff;
+  --color-brand-500: #298bff;
+  --color-brand-600: #0d6efd;
+  --color-brand-700: #0a58ca;
+  --color-brand-800: #0c47a1;
+  --color-brand-900: #0e3471;
+  --color-ink-950: #0b1628;
+  --color-ink-900: #0f1d33;
+  --color-ink-700: #33455e;
+  --color-ink-500: #5e7089;
+  --color-ink-400: #8595ab;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Signature bright sky-blue hero canvas matching the reference theme */
+.hero-sky-bg {
+  background:
+    radial-gradient(ellipse 92% 72% at 50% -10%, #58a6ff 0%, #86c1ff 34%, #cfe7ff 66%, #ffffff 100%),
+    linear-gradient(180deg, #4b9eff 0%, #99ccff 48%, #f4f9ff 86%, #ffffff 100%);
+}
+
+/* Subtle glossy sky CTA button matching the screenshot */
+.btn-sky-primary {
+  background: linear-gradient(180deg, #2b8dff 0%, #0d6df2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(7, 68, 165, 0.25),
+    0 12px 28px -8px rgba(13, 109, 242, 0.56),
+    0 3px 8px -2px rgba(13, 109, 242, 0.28);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-sky-primary:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(7, 68, 165, 0.28),
+    0 16px 34px -8px rgba(13, 109, 242, 0.62),
+    0 4px 10px -2px rgba(13, 109, 242, 0.32);
+}
+
+.btn-sky-primary:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Subtle floating card shadows */
+.card-float-sky {
+  box-shadow:
+    0 24px 60px -18px rgba(16, 68, 148, 0.2),
+    0 4px 16px -4px rgba(16, 68, 148, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.nav-pill-shadow {
+  box-shadow:
+    0 14px 36px -14px rgba(12, 62, 138, 0.22),
+    0 2px 8px -2px rgba(12, 62, 138, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.cta-band-bg {
+  background:
+    radial-gradient(ellipse 80% 90% at 86% 18%, rgba(89, 174, 255, 0.65) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 75% at 12% 100%, rgba(255, 168, 92, 0.34) 0%, transparent 56%),
+    linear-gradient(135deg, #092047 0%, #0d3a8a 48%, #0e63e0 100%);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Custom range slider for the interactive investor pipeline calculator */
+input[type="range"].pitchline-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #dbeeff;
+  outline: none;
+}
+
+input[type="range"].pitchline-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #0d6efd;
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(13, 110, 253, 0.45);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].pitchline-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].pitchline-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #0d6efd;
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(13, 110, 253, 0.45);
+  cursor: pointer;
+}
